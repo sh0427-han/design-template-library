@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>임계값과 검사 판정</title>
+  <link rel="stylesheet" href="../../html/styles.css">
+  <link rel="stylesheet" href="../../html/reference-types.css">
+  <link rel="stylesheet" href="../../html/reference-layout.css">
+  <link rel="stylesheet" href="../../html/math-typography.css">
+  <link rel="stylesheet" href="../starter.css">
+</head>
+<body>
+<main class="deck reference-deck">
+<article class="slide reference-slide starter-slide" aria-labelledby="page-title">
+  <header>
+    <div class="kicker">강의 · 개념</div>
+    <h1 id="page-title">임계값과 검사 판정</h1>
+    <p class="subtitle">학습 목표 · 모델 점수와 임계값으로 검사 결과를 판단하고, 오탐과 미탐을 구분합니다.</p>
+  </header>
+  <div class="content starter-body">
+    <section class="ref-card starter-panel" aria-labelledby="flow-title">
+      <div>
+        <div class="ref-k">판정 흐름</div>
+        <h2 id="flow-title" class="ref-h">검사 점수에서 정상·이상으로</h2>
+      </div>
+      <ol class="starter-flow">
+        <li class="starter-summary">
+          <header><div class="ref-k">입력</div><h3 class="ref-h">모델 점수</h3></header>
+          <div class="starter-symbol"><math class="math" aria-label="모델 점수 s"><mi>s</mi></math></div>
+          <p class="ref-desc">이미지에서 모델이 얻은 이상 점수</p>
+        </li>
+        <li class="starter-arrow" aria-hidden="true">→</li>
+        <li class="starter-summary">
+          <header><div class="ref-k">비교</div><h3 class="ref-h">판정 임계값</h3></header>
+          <div class="starter-symbol"><math class="math" aria-label="s가 t 이상인지 비교"><mi>s</mi><mo>≥</mo><mi>t</mi></math></div>
+          <p class="ref-desc"><math class="math" aria-label="t"><mi>t</mi></math>는 이상으로 판정하는 데 필요한 최소 점수</p>
+        </li>
+        <li class="starter-arrow" aria-hidden="true">→</li>
+        <li class="starter-summary">
+          <header><div class="ref-k">출력</div><h3 class="ref-h">예측 결과</h3></header>
+          <div class="starter-symbol">
+            <div class="starter-tags"><span>이상</span><span>정상</span></div>
+          </div>
+          <p class="ref-desc">점수가 임계값 이상이면 이상, 미만이면 정상</p>
+        </li>
+      </ol>
+    </section>
+    <p class="ref-takeaway"><strong>오류 구분</strong> <span>정상을 이상으로 판정하면 오탐, 이상을 정상으로 판정하면 미탐입니다.</span></p>
+  </div>
+  <footer class="footer">
+    <span>이미지 검사 · 학습 자료</span><span>개념</span>
+  </footer>
+</article>
+</main>
+</body>
+</html>

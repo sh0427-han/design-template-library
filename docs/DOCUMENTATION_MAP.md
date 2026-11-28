@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 공통 디자인·정보 위계·용어·폰트·색·행간 | [DESIGN_SYSTEM](../DESIGN_SYSTEM.md) | 체크리스트·프롬프트는 적용 여부를 확인하며 값을 재정의하지 않음 |
 | 어떤 패턴을 선택할까 | [TEMPLATE_CATALOG](../TEMPLATE_CATALOG.md) | 8종의 역할·링크 요약, 모든 예제를 사용하라는 뜻이 아님 |
+| 보고·강의 자료를 복사해서 시작하려면 | [HTML 시작 예제](../templates/starters/README.md) | 보고용·강의용 HTML, 미리보기, 페이지 순서와 데이터 수정 방법 |
 | 패턴별 계약·컴포넌트 조합·기본값 | [DESIGN_COMPONENT_RECIPES](DESIGN_COMPONENT_RECIPES.md) | 측정 표와 계약을 구분, 예제 수치를 새 주제에 고정하지 않음 |
 | Figure의 기술적 정확성·기하·화살표 | [FIGURE_PRODUCTION_STANDARD](FIGURE_PRODUCTION_STANDARD.md) | 색·서체는 DESIGN_SYSTEM, 실행 순서는 워크플로 참조 |
 | 원본 8종의 정확한 수식·데이터·배치 | [REFERENCE_PAGE_SPECS](REFERENCE_PAGE_SPECS.md) | #5/#7 상세 문서는 아래 범위에서 보충 |

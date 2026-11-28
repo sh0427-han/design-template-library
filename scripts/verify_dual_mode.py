@@ -59,8 +59,8 @@ def find_document(node,url):
         if found:return found
 
 
-def fonts(page,frame):
-    entries=frame.evaluate('''()=>[...document.querySelectorAll('.slide *')].filter(e=>!e.closest('.sr-only')&&e.getBoundingClientRect().width&&e.getBoundingClientRect().height&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map((e,i)=>{e.dataset.modeFont=String(i);return {id:i,spacing:getComputedStyle(e).letterSpacing,text:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}})''')
+def fonts(page,frame,*,math_family=None):
+    entries=frame.evaluate('''()=>[...document.querySelectorAll('.slide *')].filter(e=>!e.closest('.sr-only')&&e.getBoundingClientRect().width&&e.getBoundingClientRect().height&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map((e,i)=>{e.dataset.modeFont=String(i);return {id:i,spacing:getComputedStyle(e).letterSpacing,isMath:!!e.closest('math.math,.math-number'),text:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}})''')
     cdp=page.context.new_cdp_session(page);cdp.send('DOM.enable');cdp.send('CSS.enable')
     document=find_document(cdp.send('DOM.getDocument',{'depth':-1,'pierce':True})['root'],frame.url)
     assert document,frame.url
@@ -71,8 +71,9 @@ def fonts(page,frame):
             node=cdp.send('DOM.querySelector',{'nodeId':document['nodeId'],'selector':f'[data-mode-font="{e["id"]}"]'})['nodeId']
             actual=cdp.send('CSS.getPlatformFontsForNode',{'nodeId':node})['fonts']
             assert actual,('unpainted text',e)
+            expected = math_family if e['isMath'] and math_family else 'Pretendard Variable'
             for f in actual:
-                assert f['familyName']=='Pretendard Variable' and f['isCustomFont'],(e,f)
+                assert f['familyName']==expected and f['isCustomFont'],(e,f)
                 families.add(f['familyName']);glyphs+=f['glyphCount']
         loaded=frame.evaluate('''async()=>{const a=await Promise.all([400,700,800].map(w=>document.fonts.load(`${w} 20px "Pretendard Variable"`,'한글 ABC 0123')));return a.map(v=>v.length)}''')
         assert glyphs and all(loaded)

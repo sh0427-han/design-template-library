@@ -27,6 +27,10 @@ def preserved_body(path, content):
         return content
     insertion = entries[path].encode()
     assert content.count(insertion) == 1, ('role banner changed/missing', path)
+    if path == 'TEMPLATE_CATALOG.md':
+        # The starter index is an appendix to the historically approved eight-pattern catalog.
+        content, marker, appendix = content.partition(b'\n<!-- starter-examples -->\n')
+        assert marker and b'(templates/starters/README.md)' in appendix, 'starter catalog link missing'
     return content.replace(insertion, b'', 1)
 
 

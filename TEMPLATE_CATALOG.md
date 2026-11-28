@@ -143,3 +143,8 @@
 ## 제목과 분류 라벨의 확정 기준
 
 [디자인 시스템의 역할 계약](DESIGN_SYSTEM.md#제목과-분류-라벨의-역할)에 따라 핵심 제목은 Navy, 분류·단계 라벨은 Blue다. [8종의 적용 단위](docs/DESIGN_COMPONENT_RECIPES.md#제목라벨-검사의-적용-단위)를 유지하며 페이지 Kicker로 카드 소유 라벨을 대신하지 않는다. #1 IMAGE REPRESENTATION과 #3/5/6/7/8의 역할색 정리는 사용자 승인된 PR #22 범위다. 기술 데이터·의미색을 일괄 변경하지 않는다. [9종 적용 이미지](previews/heading-review/index.html)와 [72화면 감사](previews/heading-review/validation.json), [문서 확정 상태](previews/heading-review/documentation-finalization.json)에서 검증 범위를 확인한다.
+
+<!-- starter-examples -->
+## 보고·강의용 시작 예제
+
+위 패턴을 여러 페이지로 조합한 [HTML 시작 예제](templates/starters/README.md)에서 보고용·강의용 원본, Scroll·Slide 미리보기, 검증 결과와 복사 절차를 확인할 수 있습니다.
