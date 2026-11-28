@@ -10,10 +10,15 @@ export function setThreshold(value) {
 export function updateModeLink(id) {
   const link=document.querySelector('.mode-link');
   const url=new URL(link.getAttribute('href'),location.href);
-  url.search='';url.searchParams.set('threshold',String(readThreshold()));url.hash=`ref-${id}`;
+  url.search='';
+  if (!document.body.dataset.deck || new URLSearchParams(location.search).has('threshold')) {
+    url.searchParams.set('threshold',String(readThreshold()));
+  }
+  url.hash=`ref-${id}`;
   link.href=url.href;
 }
 export function setReference(id) {
   const url=new URL(location.href);url.hash=`ref-${id}`;
-  history.replaceState(null,'',url);updateModeLink(id);
+  if (url.href !== location.href) history.replaceState(null, '', url);
+  updateModeLink(id);
 }

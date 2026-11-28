@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>판정 임계값 조정안</title>
+  <link rel="stylesheet" href="../../html/styles.css">
+  <link rel="stylesheet" href="../../html/reference-types.css">
+  <link rel="stylesheet" href="../../html/reference-layout.css">
+  <link rel="stylesheet" href="../starter.css">
+  <script src="data.js" defer></script>
+</head>
+<body>
+<main class="deck reference-deck">
+<article class="slide reference-slide starter-slide" aria-labelledby="page-title">
+  <header>
+    <div class="kicker">보고 · 핵심 결론</div>
+    <h1 id="page-title">판정 임계값 조정안</h1>
+    <p class="subtitle">불량을 놓치는 건수를 줄이는 대신 정상 제품의 재검토가 늘어납니다.</p>
+  </header>
+  <div class="content starter-body">
+    <div class="starter-layout">
+      <section class="ref-card starter-panel" aria-labelledby="metrics-title">
+        <div>
+          <div class="ref-k">영향</div>
+          <h2 id="metrics-title" class="ref-h">후보 임계값의 오탐·미탐</h2>
+        </div>
+        <ul class="starter-metrics">
+          <li class="starter-metric">
+            <span>불량을 놓친 건수 · 미탐</span>
+            <strong data-value="candidate-missed"></strong>
+            <span class="starter-delta">기준 대비 <span data-value="missedDelta"></span></span>
+          </li>
+          <li class="starter-metric">
+            <span>정상을 불량으로 판정한 건수 · 오탐</span>
+            <strong data-value="candidate-falseAlarms"></strong>
+            <span class="starter-delta">기준 대비 <span data-value="falseAlarmDelta"></span></span>
+          </li>
+        </ul>
+        <p class="ref-note">기준 <span data-value="baseline-threshold"></span> → 후보 <span data-value="candidate-threshold"></span></p>
+      </section>
+      <section class="ref-card starter-panel" aria-labelledby="review-title">
+        <div>
+          <div class="ref-k">검토 요청</div>
+          <h2 id="review-title" class="ref-h">후보 임계값의 제한 파일럿</h2>
+        </div>
+        <dl class="starter-notes">
+          <div><dt>품질 기준</dt><dd>동일한 평가 조건에서 미탐 <span data-value="maxMissed"></span> 이하</dd></div>
+          <div><dt>운영 부담</dt><dd>오탐에 따른 재검토 건수와 추가 작업 시간 확인</dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="ref-takeaway"><strong>권고</strong> <span>후보 임계값으로 미탐 허용 기준과 재검토 여력을 함께 확인합니다.</span></p>
+  </div>
+  <footer class="footer">
+    <span>이미지 검사 · 의사결정 요약</span><span>가상 평가 데이터 · 동일 제품 <span data-value="total"></span>건</span>
+  </footer>
+</article>
+</main>
+</body>
+</html>

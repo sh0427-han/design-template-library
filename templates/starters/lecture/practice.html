@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>임계값 변경 실습</title>
+  <link rel="stylesheet" href="../../html/styles.css">
+  <link rel="stylesheet" href="../../html/reference-types.css">
+  <link rel="stylesheet" href="../../html/reference-layout.css">
+  <link rel="stylesheet" href="../starter.css">
+  <script src="data.js" defer></script>
+</head>
+<body>
+<main class="deck reference-deck">
+<article class="slide reference-slide starter-slide" aria-labelledby="page-title">
+  <header>
+    <div class="kicker">강의 · 적용 실습</div>
+    <h1 id="page-title">임계값 변경 실습</h1>
+    <p class="subtitle">같은 검사에 임계값을 <span data-value="example-threshold"></span>에서 <span data-value="practice-threshold"></span>로 올려 결과를 비교합니다.</p>
+  </header>
+  <div class="content starter-body">
+    <div class="starter-layout">
+      <section class="ref-card starter-panel" aria-labelledby="inputs-title">
+        <div>
+          <div class="ref-k">같은 입력</div>
+          <h2 id="inputs-title" class="ref-h">검사 점수와 실제 상태</h2>
+        </div>
+        <table class="starter-table">
+          <caption class="ref-note">새 임계값 <span data-value="practice-threshold"></span>을 적용하세요.</caption>
+          <thead><tr><th scope="col">검사 대상</th><th scope="col">점수</th><th scope="col">실제</th></tr></thead>
+          <tbody data-samples="inputs"></tbody>
+        </table>
+      </section>
+      <section class="ref-card starter-panel" aria-labelledby="questions-title">
+        <div>
+          <div class="ref-k">직접 적용</div>
+          <h2 id="questions-title" class="ref-h">바뀐 예측과 오류 확인</h2>
+        </div>
+        <ol class="starter-questions">
+          <li>어떤 점수의 예측이 바뀌나요?</li>
+          <li>오탐과 미탐은 각각 몇 건인가요?</li>
+        </ol>
+        <details class="starter-answer">
+          <summary>해설 보기</summary>
+          <p class="ref-desc">예측이 바뀐 점수는 <strong data-value="changed"></strong>입니다. 오탐은 <span data-value="example-false"></span>건에서 <span data-value="practice-false"></span>건으로, 미탐은 <span data-value="example-missed"></span>건에서 <span data-value="practice-missed"></span>건으로 바뀝니다.</p>
+        </details>
+      </section>
+    </div>
+    <p class="ref-takeaway"><strong>비교 기준</strong> <span>실제 상태는 그대로 두고 판정 임계값만 바꿉니다.</span></p>
+  </div>
+  <footer class="footer">
+    <span>이미지 검사 · 학습 자료</span><span>가상 검사 <span data-value="count"></span>건</span>
+  </footer>
+</article>
+</main>
+</body>
+</html>

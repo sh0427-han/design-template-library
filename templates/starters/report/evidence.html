@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동일 검사 집합의 오탐·미탐</title>
+  <link rel="stylesheet" href="../../html/styles.css">
+  <link rel="stylesheet" href="../../html/reference-types.css">
+  <link rel="stylesheet" href="../../html/reference-layout.css">
+  <link rel="stylesheet" href="../starter.css">
+  <script src="data.js" defer></script>
+</head>
+<body>
+<main class="deck reference-deck">
+<article class="slide reference-slide starter-slide" aria-labelledby="page-title">
+  <header>
+    <div class="kicker">보고 · 지표와 조건</div>
+    <h1 id="page-title">동일 검사 집합의 오탐·미탐</h1>
+    <p class="subtitle">같은 모델과 제품에서 판정 기준만 바꾼 집계입니다.</p>
+  </header>
+  <div class="content starter-body">
+    <div class="starter-layout">
+      <section class="ref-card starter-panel" aria-labelledby="table-title">
+        <div>
+          <div class="ref-k">검사 건수</div>
+          <h2 id="table-title" class="ref-h">실제 상태별 분류 결과</h2>
+        </div>
+        <table class="starter-table">
+          <caption class="ref-note">실제 불량 <span data-value="actualDefects"></span>건, 정상 <span data-value="actualNormal"></span>건</caption>
+          <thead>
+            <tr><th scope="col">결과</th><th scope="col">기준 <span data-value="baseline-threshold"></span></th><th scope="col">후보 <span data-value="candidate-threshold"></span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">불량 검출</th><td data-value="baseline-detected"></td><td data-value="candidate-detected"></td></tr>
+            <tr><th scope="row">불량 미탐</th><td class="is-error" data-value="baseline-missed"></td><td class="is-error" data-value="candidate-missed"></td></tr>
+            <tr><th scope="row">정상 오탐</th><td class="is-error" data-value="baseline-falseAlarms"></td><td class="is-error" data-value="candidate-falseAlarms"></td></tr>
+            <tr><th scope="row">정상 통과</th><td data-value="baseline-normalAccepted"></td><td data-value="candidate-normalAccepted"></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="ref-card starter-panel" aria-labelledby="conditions-title">
+        <div>
+          <div class="ref-k">비교 조건</div>
+          <h2 id="conditions-title" class="ref-h">평가 기준과 검출률</h2>
+        </div>
+        <dl class="starter-notes">
+          <div><dt>판정 규칙</dt><dd>모델 점수가 임계값 이상이면 불량으로 판정</dd></div>
+          <div><dt>불량 검출률 · 실제 불량 중 찾아낸 비율</dt><dd><span data-value="baseline-recall"></span> → <span data-value="candidate-recall"></span></dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="ref-takeaway"><strong>해석</strong> <span>검출률 개선과 오탐에 따른 재검토 건수를 함께 비교합니다.</span></p>
+  </div>
+  <footer class="footer">
+    <span>이미지 검사 · 비교 근거</span><span>가상 평가 데이터 · 동일 제품 <span data-value="total"></span>건</span>
+  </footer>
+</article>
+</main>
+</body>
+</html>
