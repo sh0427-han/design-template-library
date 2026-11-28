@@ -60,6 +60,22 @@ def check_geometry(frame, label):
     assert all(max(row) - min(row) <= 1 for row in arrows), (label, arrows)
 
 
+def check_surface(page, frame, page_id, label):
+    surface = """element => {
+        const style = getComputedStyle(element);
+        return {background: style.backgroundColor, radius: style.borderRadius, shadow: style.boxShadow};
+    }"""
+    viewer = page.locator('body').evaluate(surface)
+    toolbar = page.locator('.mode-bar').evaluate(surface)
+    viewport = page.locator(f'#ref-{page_id} .reference-viewport').evaluate(surface)
+    source = frame.locator('.starter-slide').evaluate(surface)
+    assert len({layer['background'] for layer in (viewer, toolbar, viewport, source)}) == 1, (
+        label, viewer, toolbar, viewport, source
+    )
+    for layer in (viewport, source):
+        assert layer['radius'] == '0px' and layer['shadow'] == 'none', (label, layer)
+
+
 def check_content(frame, page_id):
     values = frame.locator('[data-value]').evaluate_all(
         'elements => Object.fromEntries(elements.map(e => [e.dataset.value, e.textContent]))'
@@ -179,6 +195,7 @@ def main():
                             label = f'{deck}/{mode}/{page_id} {width}×{height}'
                             check_content(frame, page_id)
                             check_geometry(frame, label)
+                            check_surface(page, frame, page_id, label)
                             fonts(page, frame, math_family='STIX Two Math' if page_id == 'concept' else None)
                             bounds(page, page_id, mode)
                             if args.evidence_dir:
