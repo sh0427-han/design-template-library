@@ -60,7 +60,19 @@ def find_document(node,url):
 
 
 def fonts(page,frame,*,math_family=None):
-    entries=frame.evaluate('''()=>[...document.querySelectorAll('.slide *')].filter(e=>!e.closest('.sr-only')&&e.getBoundingClientRect().width&&e.getBoundingClientRect().height&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map((e,i)=>{e.dataset.modeFont=String(i);return {id:i,spacing:getComputedStyle(e).letterSpacing,isMath:!!e.closest('math.math,.math-number'),text:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}})''')
+    entries=frame.evaluate('''() => [...document.querySelectorAll('.slide *')].filter(e =>
+        !e.closest('.sr-only, details:not([open]) > :not(summary)') &&
+        e.getBoundingClientRect().width && e.getBoundingClientRect().height &&
+        [...e.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())
+    ).map((e, id) => {
+        e.dataset.modeFont = String(id);
+        return {
+            id,
+            spacing: getComputedStyle(e).letterSpacing,
+            isMath: !!e.closest('math.math,.math-number'),
+            text: [...e.childNodes].filter(node => node.nodeType === 3).map(node => node.textContent).join('')
+        };
+    })''')
     cdp=page.context.new_cdp_session(page);cdp.send('DOM.enable');cdp.send('CSS.enable')
     document=find_document(cdp.send('DOM.getDocument',{'depth':-1,'pierce':True})['root'],frame.url)
     assert document,frame.url

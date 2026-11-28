@@ -1,0 +1,34 @@
+{
+  "common": {
+    ".kicker": [17, 800, "normal"],
+    "h1": [49, 700, 55.37],
+    ".subtitle, .subtitle span": [21, 400, 28.98],
+    ".ref-k": [16, 800, "normal"],
+    ".ref-h, .ref-h span": [25, 800, "normal"],
+    ".ref-desc, .ref-desc span": [19, 400, 28.5],
+    ".ref-desc strong": [19, 700, 28.5],
+    ".ref-note, .ref-note span": [17, 400, 24.65],
+    ".ref-takeaway, .ref-takeaway span": [19, 400, 27.55],
+    ".ref-takeaway strong": [19, 700, 27.55],
+    ".footer span": [15, 400, "normal"],
+    ".starter-table th": [20, 700, 29],
+    ".starter-table td": [20, 400, 29],
+    ".starter-table td.is-error": [20, 750, 29]
+  },
+  "pages": {
+    "concept": {
+      ".starter-symbol math *": [36, 400, 45],
+      ".ref-desc math *": [19, 400, 23.75],
+      ".starter-arrow": [30, 400, 30],
+      ".starter-tags span": [19, 750, "normal"]
+    },
+    "worked-example": {
+      ".starter-notes dt, .starter-notes dt span": [20, 750, "normal"],
+      ".starter-notes dd": [19, 400, 27.55]
+    },
+    "practice": {
+      ".starter-questions li": [20, 400, 29],
+      ".starter-answer summary": [20, 750, "normal"]
+    }
+  }
+}
