@@ -162,9 +162,14 @@ def check_copy(page, base):
             expect(frame.locator('[data-value="practice-missed"]')).to_have_text('0')
 
         # A duplicate ID would make deep links and mode switches ambiguous.
+        # Use a fresh URL so a same-second rewrite cannot reuse the original module.
         reordered.insert(1, reordered[1])
-        manifest.write_text('\n'.join(reordered) + '\n', encoding='utf-8')
-        page.reload()
+        (destination / 'invalid-deck.js').write_text('\n'.join(reordered) + '\n', encoding='utf-8')
+        invalid_view = (destination / 'slides.html').read_text(encoding='utf-8')
+        (destination / 'invalid.html').write_text(
+            invalid_view.replace('./deck.js', './invalid-deck.js'), encoding='utf-8'
+        )
+        page.goto(f'{base}/templates/starters/{destination.name}/invalid.html')
         expect(page.locator('#deck-status')).to_be_visible()
         expect(page.locator('.reference-section')).to_have_count(0)
 
