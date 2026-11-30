@@ -68,7 +68,17 @@ def main():
             assert commands in old
             expected = old.replace(commands, '', 1).replace('대표 프리뷰는',
                 '공통 검증 명령은 [검토 가이드의 필수 PC 화면 절](REFERENCE_REVIEW_GUIDE.md#필수-pc-화면)에 한 곳에서 관리합니다. 위 설치 후 해당 명령을 저장소 루트에서 실행합니다.\n\n대표 프리뷰는', 1)
-            assert actual.decode() == expected, ('unmapped content change', path)
+            prompt_heading = '\n## 요청문 예시\n'
+            next_heading = '\n## 다른 저장소에 적용\n'
+            before_prompt, _, old_tail = expected.partition(prompt_heading)
+            _, _, after_prompt = old_tail.partition(next_heading)
+            prefix, heading, tail = actual.decode().partition(prompt_heading)
+            prompt, next_section, suffix = tail.partition(next_heading)
+            assert heading and next_section and prefix == before_prompt and suffix == after_prompt, (
+                'unmapped content change', path,
+            )
+            assert 'https://github.com/sh0427-han/design-template-library' in prompt
+            assert f'({AUTHORING_LINK.removeprefix("docs/")})' in prompt
             review = (ROOT / 'docs/REFERENCE_REVIEW_GUIDE.md').read_text()
             assert commands in review, 'canonical commands lost'
         else:
