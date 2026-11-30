@@ -1,5 +1,11 @@
 # Agent / Codex instructions
 
+## Start here for material requests
+
+For requests to create or revise a lesson, technical presentation, or report using this repository, read the [authoring workflow](docs/REFERENCE_REUSE_WORKFLOW.md#첨부-강의를-새로-만들거나-수정할-때) before editing the material. This also applies when the user supplies only the repository URL and the source material.
+
+Follow the workflow's links to the applicable design rules and real HTML/CSS sources. Use its typography and verification requirements on the requested material itself. If a required source or browser check is unavailable, report what could not be verified.
+
 ## Repository scope
 
 - Canonical repository: https://github.com/sh0427-han/design-template-library
@@ -14,7 +20,7 @@
 
 1. Read `DESIGN_SYSTEM.md` and `TEMPLATE_CATALOG.md`.
 2. Inspect the relevant source under `templates/` and preview under `previews/`.
-3. For new HTML Scroll/Slide documents, follow `docs/REFERENCE_REUSE_WORKFLOW.md`: design-system rules -> appropriate editable HTML reference -> screenshots for QA. Never substitute screenshots for editable SVG/CSS/JS.
+3. For HTML Scroll/Slide authoring, use the workflow linked above and keep the HTML/CSS/SVG/JS editable.
 4. The standalone 8 examples are visual patterns, not eight mandatory slides; select and combine only those that serve the content.
 5. Scope the change to requested artifacts. Preserve unrelated templates.
 

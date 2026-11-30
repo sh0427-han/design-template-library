@@ -1,5 +1,16 @@
 # Design Template Library
 
+<!-- authoring-entry:start -->
+## 이 저장소로 자료 만들기
+
+첨부 강의나 보고자료를 새로 만들거나 수정하려면 **[제작·수정 가이드](docs/REFERENCE_REUSE_WORKFLOW.md#첨부-강의를-새로-만들거나-수정할-때)**부터 읽습니다. 가이드에서 어떤 HTML 원본을 선택할지, 역할별 글자 크기·자간과 공통 CSS를 어떻게 적용할지, 완성한 자료를 어떻게 검사할지 확인할 수 있습니다.
+
+> 이 저장소를 기준으로 첨부한 강의자료를 수정해줘.
+
+저장소 링크를 참고로 받은 AI나 작업자는 위 가이드에서 시작하고, 가이드가 지정한 디자인 규격과 선택한 HTML/CSS를 읽은 뒤 작업합니다. 제작의 완료 여부는 새 자료에서 실행한 검증으로 확인합니다. [보고·강의용 시작 예제](templates/starters/README.md) · [패턴 카탈로그](TEMPLATE_CATALOG.md)
+
+<!-- authoring-entry:end -->
+
 <!-- documentation-role:start -->
 > **문서 역할:** 저장소 입구와 실행 안내. 규칙을 찾는 순서는 문서 지도, 구체적인 규칙은 역할별 정본을 따릅니다.
 > [정본 위치·규칙 강도·현행/이력 구분](docs/DOCUMENTATION_MAP.md)

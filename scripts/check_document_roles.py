@@ -7,6 +7,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = 'bfeb7c6cb19a0373f6d4d1a8d54647988c79eebc'
+AUTHORING_LINK = 'docs/REFERENCE_REUSE_WORKFLOW.md#첨부-강의를-새로-만들거나-수정할-때'
 
 
 def preserved_body(path, content):
@@ -27,6 +28,15 @@ def preserved_body(path, content):
         return content
     insertion = entries[path].encode()
     assert content.count(insertion) == 1, ('role banner changed/missing', path)
+    if path == 'README.md':
+        start = b'<!-- authoring-entry:start -->\n'
+        end = b'<!-- authoring-entry:end -->\n\n'
+        assert content.count(start) == content.count(end) == 1, 'README authoring entry missing'
+        before, _, remainder = content.partition(start)
+        section, marker, after = remainder.partition(end)
+        assert before == b'# Design Template Library\n\n' and marker, 'README authoring entry must lead'
+        assert f'({AUTHORING_LINK})'.encode() in section, 'README authoring workflow link missing'
+        content = before + after
     if path == 'TEMPLATE_CATALOG.md':
         # The starter index is an appendix to the historically approved eight-pattern catalog.
         content, marker, appendix = content.partition(b'\n<!-- starter-examples -->\n')
@@ -43,6 +53,8 @@ def preserved_body(path, content):
 
 
 def main():
+    agent_entry, marker, _ = (ROOT / 'AGENTS.md').read_text(encoding='utf-8').partition('\n## Repository scope')
+    assert marker and f'({AUTHORING_LINK})' in agent_entry, 'AGENTS authoring link must precede repository scope'
     manifest = json.loads((ROOT / 'docs/document-role-migration.json').read_text())
     for entry in manifest['entries']:
         path = entry['path']
