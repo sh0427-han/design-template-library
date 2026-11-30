@@ -15,6 +15,8 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 CASE = ROOT / 'examples/threshold-metrics'
 BASELINE = 'ef9783e910f07a5e2c9343da17573e1a7cf30225'
+# PR #31 already incorporated the approved viewer and starter changes.
+PROTECTED_BASELINE = '8489cf64f6e93f299427cafa8141a43e777c55c9'
 SIZES = ((1600, 950), (1440, 810), (1366, 768), (1280, 720))
 METRICS = ('precision', 'recall', 'accuracy', 'f1')
 NORMAL_ERRORS, NORMAL_FAILED_REQUESTS, NORMAL_HTTP_ERRORS = [], [], []
@@ -56,9 +58,11 @@ def oracle(samples, threshold):
 def protected_sources():
     paths = ['templates/', 'examples/logistic-regression/', 'examples/gradient-descent/',
              'examples/overfitting-generalization/']
-    changed = subprocess.check_output(['git', 'diff', '--name-only', BASELINE, '--', *paths], cwd=ROOT).decode().splitlines()
+    changed = subprocess.check_output(
+        ['git', 'diff', '--name-only', PROTECTED_BASELINE, '--', *paths], cwd=ROOT,
+    ).decode().splitlines()
     assert not changed, ('protected prior source changed', changed)
-    return {'baseline': BASELINE, 'protected_directories': paths, 'changed_paths': changed,
+    return {'baseline': PROTECTED_BASELINE, 'protected_directories': paths, 'changed_paths': changed,
             'checked_before_regression_generates_previews': True}
 
 

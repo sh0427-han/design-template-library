@@ -20,34 +20,70 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Identify documentation-only pull requests
+        id: changes
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PYTHON'
+          import os
+          import subprocess
+
+          # Checkout uses the PR merge commit. Its first parent is the base.
+          diff = subprocess.run(
+              ['git', 'diff', '--name-only', '--no-renames', '-z', 'HEAD^1', 'HEAD'],
+              capture_output=True, check=False,
+          )
+          paths = diff.stdout.rstrip(b'\0').split(b'\0')
+          docs_only = diff.returncode == 0 and all(
+              path.endswith(b'.md') and (b'/' not in path or path.startswith(b'docs/'))
+              for path in paths
+          )
+          print('Documentation checks only' if docs_only else 'Full reference validation')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print(f'docs_only={str(docs_only).lower()}', file=output)
+          PYTHON
       - uses: actions/setup-node@v4
+        if: steps.changes.outputs.docs_only != 'true'
         with:
           node-version: '22'
       - run: python -m pip install playwright Pillow
+        if: steps.changes.outputs.docs_only != 'true'
       - run: python -m playwright install --with-deps chromium
+        if: steps.changes.outputs.docs_only != 'true'
       - name: Syntax and shared token checks
+        if: steps.changes.outputs.docs_only != 'true'
         run: |
           python scripts/check_sources.py
           python scripts/verify_character_spacing.py
           python templates/dual-mode-learning/tools/check.py
       - name: Eight references, real fonts and six viewports
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/validate_references.py
       - name: Interactive boundary states and reuse
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/check_interactive.py
       - name: Gallery and Scroll / Slide regression
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/verify_pretendard.py
       - name: Logistic regression Markdown reuse pilot
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/verify_logistic_reuse.py
       - name: Gradient descent D0/D1 reuse validation
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/verify_gradient_descent.py
+      - name: Assemble gradient descent review images
+        if: ${{ !cancelled() && steps.changes.outputs.docs_only != 'true' }}
+        run: python scripts/make_contact_sheet.py /tmp/gradient-descent-review examples/gradient-descent/review/contact.jpg
       - name: Approved service-summary regression
+        if: steps.changes.outputs.docs_only != 'true'
         run: python examples/service-summary/verify.py
       - name: Markdown links and final design contracts
         run: python scripts/check_documentation.py
       - name: Heading hierarchy preview, nine sources and both modes
+        if: steps.changes.outputs.docs_only != 'true'
         run: python scripts/verify_heading_roles.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && steps.changes.outputs.docs_only != 'true' }}
         with:
           name: final-html-reference-evidence
           path: |
@@ -60,5 +96,6 @@ jobs:
             examples/logistic-regression/previews
             /tmp/logistic-reuse-review
             examples/gradient-descent/previews
+            examples/gradient-descent/review/contact.jpg
             /tmp/gradient-descent-review
             previews/heading-review
