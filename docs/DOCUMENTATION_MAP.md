@@ -14,7 +14,8 @@
 | 원본 8종의 정확한 수식·데이터·배치 | [REFERENCE_PAGE_SPECS](REFERENCE_PAGE_SPECS.md) | #5/#7 상세 문서는 아래 범위에서 보충 |
 | #5 상태·배포본·기존 분류 예제 계약 | [INTERACTIVE_PATTERN](INTERACTIVE_PATTERN.md) | 현재 원본의 고정 GT/임계값 규칙. 미병합 #24를 자동 적용하지 않음 |
 | #7 혼동행렬·Metrics 상세 구성 | [EXPERIMENT_PATTERN](EXPERIMENT_PATTERN.md) | 축·0분모·F1·정렬에 관한 해당 분류 예제 상세 계약 |
-| 제작 순서와 DESIGN.md 준비 | [REFERENCE_REUSE_WORKFLOW](REFERENCE_REUSE_WORKFLOW.md) | [USAGE](USAGE.md)는 실행 입구, [프롬프트](CONCEPT_REUSE_PROMPT.md)는 요청용 |
+| 강의 제작·수정·완료 기준 | [REFERENCE_REUSE_WORKFLOW](REFERENCE_REUSE_WORKFLOW.md#첨부-강의를-새로-만들거나-수정할-때) | 첨부 강의의 입력부터 역할별 서식·검사·산출물까지 한 곳에서 확인 |
+| 템플릿 자체의 재현성 검증 | [CONCEPT_REUSE_PROMPT](CONCEPT_REUSE_PROMPT.md) | [USAGE](USAGE.md)는 저장소 실행 안내 |
 | Scroll/Slide의 콘텐츠·탐색 계약 | [MODES](../templates/dual-mode-learning/MODES.md) | [dual-mode DESIGN](../templates/dual-mode-learning/DESIGN.md)은 구현 설계, [재사용 기록](DUAL_MODE_REFERENCE_REUSE.md)은 사례 |
 | 검토·명령·PC 화면·보고 | [REFERENCE_REVIEW_GUIDE](REFERENCE_REVIEW_GUIDE.md) | Figure §13의 고유 DOM 검사는 보충, 테스트 수치는 실행 JSON에서 확인 |
 | D0/D1·문제 분류·입증 한계 | [TEMPLATE_REUSE_VALIDATION](TEMPLATE_REUSE_VALIDATION.md) | 개별 VALIDATION은 해당 실행 결과, 커버리지는 증거의 종합 |

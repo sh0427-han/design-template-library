@@ -9,6 +9,8 @@
 
 [설계와 패턴 출처](DESIGN.md) · [검증 결과](VALIDATION.md) · [8종 패턴 카탈로그](../../TEMPLATE_CATALOG.md)
 
+첨부 강의의 제작과 수정은 [서식·검증을 포함한 작업 가이드](../../docs/REFERENCE_REUSE_WORKFLOW.md#첨부-강의를-새로-만들거나-수정할-때)를 기준으로 진행합니다.
+
 ## 열기
 
 저장소 루트에서 다음 명령을 실행합니다.

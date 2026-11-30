@@ -1,11 +1,14 @@
-"""Render and verify the report and lecture starters in both HTML views."""
+"""Render and verify starter and authored decks in both HTML views."""
 from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 from pathlib import Path
 from shutil import copytree
+import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
+from urllib.parse import quote
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -26,8 +29,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def open_frame(page, base, deck, mode, page_id):
-    page.goto(f'{base}/templates/starters/{deck}/{mode}.html#ref-{page_id}')
+def open_frame(page, deck_url, mode, page_id):
+    page.goto(f'{deck_url}/{mode}.html#ref-{page_id}')
     section = page.locator(f'#ref-{page_id}')
     expect(section).to_have_attribute('data-ready', 'true')
     if mode == 'slides':
@@ -109,7 +112,7 @@ def check_content(frame, page_id):
 
 def check_navigation(page, base, deck, page_ids):
     first, middle, last = page_ids
-    open_frame(page, base, deck, 'scroll', first)
+    open_frame(page, f'{base}/templates/starters/{deck}', 'scroll', first)
     page.locator(f'#ref-{middle}').evaluate('element => element.scrollIntoView()')
     expect(page).to_have_url(f'{base}/templates/starters/{deck}/scroll.html#ref-{middle}')
     page.reload()
@@ -159,18 +162,164 @@ def check_copy(page, base):
             expect(frame.locator('[data-value="practice-missed"]')).to_have_text('0')
 
         # A duplicate ID would make deep links and mode switches ambiguous.
+        # Use a fresh URL so a same-second rewrite cannot reuse the original module.
         reordered.insert(1, reordered[1])
-        manifest.write_text('\n'.join(reordered) + '\n', encoding='utf-8')
-        page.reload()
+        (destination / 'invalid-deck.js').write_text('\n'.join(reordered) + '\n', encoding='utf-8')
+        invalid_view = (destination / 'slides.html').read_text(encoding='utf-8')
+        (destination / 'invalid.html').write_text(
+            invalid_view.replace('./deck.js', './invalid-deck.js'), encoding='utf-8'
+        )
+        page.goto(f'{base}/templates/starters/{destination.name}/invalid.html')
         expect(page.locator('#deck-status')).to_be_visible()
         expect(page.locator('.reference-section')).to_have_count(0)
+
+
+STYLE_PROPERTIES = ('font-size', 'font-weight', 'line-height')
+
+
+def read_style_rules(deck):
+    spec = json.loads((deck / 'typography.json').read_text(encoding='utf-8'))
+    if not isinstance(spec, dict) or set(spec) != {'common', 'pages'}:
+        raise ValueError('typography.json needs common and pages objects')
+    common, pages = spec['common'], spec['pages']
+    if not isinstance(common, dict) or not isinstance(pages, dict) or any(
+        not isinstance(rules, dict) for rules in pages.values()
+    ):
+        raise ValueError('Style rules must be selector objects')
+    for rules in (common, *pages.values()):
+        for selector, values in rules.items():
+            if not selector.strip() or not isinstance(values, list) or len(values) != 3:
+                raise ValueError(f'Expected [size, weight, line-height] for {selector!r}')
+            size, weight, height = values
+            if (type(size) not in (int, float) or not 0 < size < 1000
+                    or type(weight) is not int or not 1 <= weight <= 1000
+                    or not (height == 'normal' or type(height) in (int, float) and 0 < height < 1000)):
+                raise ValueError(f'Invalid style values for {selector!r}: {values}')
+    return common, pages
+
+
+def inspect_typography(frame, rules, label):
+    rows = frame.evaluate("""selectors => {
+        // Test the element that paints each text run, including nested spans.
+        return [...document.querySelectorAll('.reference-slide *')].flatMap(el => {
+            const bounds = el.getBoundingClientRect();
+            const style = getComputedStyle(el);
+            if (!bounds.width || !bounds.height || style.visibility !== 'visible' ||
+                el.closest('.sr-only, details:not([open]) > :not(summary)') ||
+                el.matches('script, style')) return [];
+            const ownText = [...el.childNodes].filter(node => node.nodeType === 3)
+                .map(node => node.textContent).join(' ').trim();
+            const control = el.matches('button, input:not([type="hidden"]), select, textarea, summary');
+            if (!ownText && !control) return [];
+            return [{
+                selector: selectors.findLast(selector => el.matches(selector)) ?? null,
+                element: el.tagName.toLowerCase(),
+                text: (ownText || el.getAttribute('aria-label') || '').slice(0, 80),
+                actual: [
+                    parseFloat(style.fontSize),
+                    Number(style.fontWeight),
+                    style.lineHeight === 'normal' ? 'normal' : parseFloat(style.lineHeight)
+                ],
+                tracking: style.letterSpacing,
+                controlFont: control ? style.fontFamily : null,
+            }];
+        });
+    }""", list(rules))
+    assert rows, f'{label}: no visible text found'
+    for row in rows:
+        name = f'{label}: {row["element"]} {row["text"]!r}'
+        assert row['selector'] is not None, f'{name}: no typography rule matches'
+        expected = rules[row['selector']]
+        tracking = row['tracking']
+        assert tracking.endswith('px') and abs(float(tracking.removesuffix('px')) + 4 / 3) < .02, (
+            f'{name}: letter-spacing expected -1pt, got {tracking}'
+        )
+        if row['controlFont']:
+            assert row['controlFont'].split(',')[0].strip('"\\\'') == 'Pretendard Variable', (
+                f'{name}: control font expected Pretendard Variable, got {row["controlFont"]}'
+            )
+        for prop, wanted, actual in zip(STYLE_PROPERTIES, expected, row['actual']):
+            matches = wanted == actual or (
+                prop != 'font-weight' and isinstance(wanted, (int, float))
+                and isinstance(actual, (int, float)) and abs(wanted - actual) <= .03
+            )
+            assert matches, f'{name}: {prop} expected {wanted}, got {actual} ({row["selector"]})'
+        row['expected'] = expected
+    return rows
+
+
+def check_authored_deck(page, deck_url, spec, evidence):
+    common, overrides = spec
+    page_ids = {}
+    for mode in MODES:
+        page.goto(f'{deck_url}/{mode}.html')
+        sections = page.locator('.reference-section')
+        sections.first.wait_for(state='attached')
+        page_ids[mode] = sections.evaluate_all("sections => sections.map(section => section.id.slice(4))")
+    assert page_ids['scroll'] == page_ids['slides'], 'Scroll and Slide page lists differ'
+    assert set(overrides) <= set(page_ids['scroll']), f'Unknown page IDs: {set(overrides) - set(page_ids["scroll"])}'
+
+    records = []
+    sources = {}
+    for width, height in SIZES:
+        page.set_viewport_size({'width': width, 'height': height})
+        for mode in MODES:
+            for page_id in page_ids[mode]:
+                label = f'{mode}/{page_id} {width}×{height}'
+                frame = open_frame(page, deck_url, mode, page_id)
+                source = sources.setdefault(page_id, frame.url)
+                assert frame.url == source, f'{label}: both views must load {source}'
+                # Reinsert overridden selectors at the end of the matching order.
+                page_rules = overrides.get(page_id, {})
+                rules = {key: value for key, value in common.items() if key not in page_rules} | page_rules
+                states = [('initial', False)]
+                if frame.locator('.reference-slide details:not([open])').count():
+                    states.append(('expanded', True))
+                for state, expand in states:
+                    if expand:
+                        frame.locator('.reference-slide details').evaluate_all(
+                            'details => details.forEach(element => { element.open = true; })'
+                        )
+                    frame.evaluate("""async () => {
+                        await document.fonts.ready;
+                        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                    }""")
+                    state_label = f'{label} {state}'
+                    styles = inspect_typography(frame, rules, state_label)
+                    geometry = frame.evaluate(GEOMETRY)
+                    assert (geometry['slide']['width'], geometry['slide']['height']) == (1440, 810), (
+                        state_label, geometry['slide']
+                    )
+                    for issue in ('outside', 'overflow', 'footerOverlap', 'clippedText', 'arrowErrors'):
+                        assert not geometry[issue], (state_label, issue, geometry[issue])
+                    font_info = fonts(page, frame, math_family='STIX Two Math')
+                    bounds(page, page_id, mode)
+                    if evidence:
+                        page.screenshot(path=evidence / f'{mode}-{page_id}-{width}x{height}-{state}.png')
+                    records.append({'page': page_id, 'mode': mode, 'viewport': [width, height],
+                                    'state': state, 'fonts': font_info, 'styles': styles})
+    return records
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--evidence-dir', type=Path, help='Optional directory for all viewport captures')
     parser.add_argument('--update-previews', action='store_true', help='Refresh the four starter previews')
+    parser.add_argument('--deck', type=Path, help='Repository-relative folder of an authored Scroll/Slide deck')
+    parser.add_argument('--report', type=Path, help='Write computed typography evidence for --deck')
     args = parser.parse_args()
+    if (args.report and not args.deck) or (args.deck and args.update_previews):
+        parser.error('--report requires --deck; --update-previews applies to the built-in starters')
+    if args.deck:
+        deck = (ROOT / args.deck).resolve()
+        if not deck.is_relative_to(ROOT) or not all(
+            (deck / file).is_file() for file in ('scroll.html', 'slides.html', 'typography.json')
+        ):
+            parser.error('--deck must point inside the repository to scroll.html, slides.html and typography.json')
+        try:
+            spec = read_style_rules(deck)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
     if args.evidence_dir:
         args.evidence_dir.mkdir(parents=True, exist_ok=True)
 
@@ -186,12 +335,21 @@ def main():
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.on('response', lambda response: errors.append(f'{response.status} {response.url}')
                     if response.status >= 400 and not response.url.endswith('/favicon.ico') else None)
+            if args.deck:
+                deck_url = f'{base}/{quote(deck.relative_to(ROOT).as_posix())}'
+                report = check_authored_deck(page, deck_url, spec, args.evidence_dir)
+                assert not errors, errors
+                if args.report:
+                    args.report.parent.mkdir(parents=True, exist_ok=True)
+                    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                print(f'PASS {len(report)} deck renders; role typography, tracking, actual fonts and bounds')
+                return
             for width, height in SIZES:
                 page.set_viewport_size({'width': width, 'height': height})
                 for deck, page_ids in DECKS.items():
                     for mode in MODES:
                         for page_id in page_ids:
-                            frame = open_frame(page, base, deck, mode, page_id)
+                            frame = open_frame(page, f'{base}/templates/starters/{deck}', mode, page_id)
                             label = f'{deck}/{mode}/{page_id} {width}×{height}'
                             check_content(frame, page_id)
                             check_geometry(frame, label)
@@ -217,4 +375,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except AssertionError as error:
+        print(f'FAIL {error}', file=sys.stderr)
+        sys.exit(1)

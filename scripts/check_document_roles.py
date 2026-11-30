@@ -31,6 +31,14 @@ def preserved_body(path, content):
         # The starter index is an appendix to the historically approved eight-pattern catalog.
         content, marker, appendix = content.partition(b'\n<!-- starter-examples -->\n')
         assert marker and b'(templates/starters/README.md)' in appendix, 'starter catalog link missing'
+    if path == 'docs/REFERENCE_REUSE_WORKFLOW.md':
+        start = b'<!-- lecture-authoring:start -->\n'
+        end = b'<!-- lecture-authoring:end -->\n\n'
+        assert content.count(start) == content.count(end) == 1, 'lecture authoring section missing'
+        before, _, remainder = content.partition(start)
+        section, marker, after = remainder.partition(end)
+        assert marker and section, 'lecture authoring section is empty or unclosed'
+        content = before + after
     return content.replace(insertion, b'', 1)
 
 
