@@ -273,8 +273,9 @@ def main():
             browser.close()
     finally:
         server.shutdown();server.server_close()
-    # Only exact user-authorized heading and documentation revisions may differ.
-    paths=['AGENTS.md','DESIGN_SYSTEM.md','docs/DESIGN_COMPONENT_RECIPES.md','docs/REFERENCE_PAGE_SPECS.md']
+    # The pinned baseline retains its contributor guide. The current guide is
+    # checked by check_documentation.py, independently of this rendering trial.
+    paths=['DESIGN_SYSTEM.md','docs/DESIGN_COMPONENT_RECIPES.md','docs/REFERENCE_PAGE_SPECS.md']
     paths += subprocess.check_output(['git','ls-tree','-r','--name-only',BASE,'templates/html'],cwd=ROOT,text=True).splitlines()
     heading_paths={'templates/html/comparison-reference.css','templates/html/interactive.html','templates/html/experiment.html','templates/html/executive-summary.html','templates/html/architecture.html','templates/html/concept.html'}
     heading_scope=json.loads((ROOT/'previews/heading-review/change-scope.json').read_text())
