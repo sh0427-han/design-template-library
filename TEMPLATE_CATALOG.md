@@ -148,3 +148,7 @@
 ## 보고·강의용 시작 예제
 
 위 패턴을 여러 페이지로 조합한 [HTML 시작 예제](templates/starters/README.md)에서 보고용·강의용 원본, Scroll·Slide 미리보기, 검증 결과와 복사 절차를 확인할 수 있습니다.
+
+## Vision AI 시각화 재사용 예제
+
+[합성곱 창 이동, 판정 기준별 평가, PatchCore 특징 공간](examples/vision-visualizations/README.md)은 기존 패턴을 실제 계산에 적용한 편집 가능한 예제입니다. [브라우저에서 조작하기](examples/vision-visualizations/index.html)

@@ -28,6 +28,8 @@ From the root, `python -m http.server 8000` serves `/templates/html/index.html`.
 
 Keep reusable checks in `scripts/` and follow the existing `check_*.py` or `verify_*.py` naming. The deck check reads expected styles from `typography.json`. For visual changes, use Playwright and Chromium to render both modes at 1600×950, 1440×810, 1366×768, and 1280×720. Check actual fonts, typography, clipping, calculations, and applicable keyboard controls on the changed pages. Record what you verified.
 
+For new figures, choose the pattern from the catalog and define its input, transformations, outputs, and boundary cases before drawing. Use Diagram Design for SVG geometry and Playwright MCP for live browser checks when available. Reuse local fonts and distinguish teaching fixtures from measurements. See the [Vision AI examples](examples/vision-visualizations/README.md) for linked calculations and charts.
+
 ## Commits and pull requests
 
 Use imperative subjects such as `Add lesson typography checks`. Publish to `sh0427-han/design-template-library` through `배포용`. Summarize the change, checks, and limits in the PR. Link related issues and include browser previews for visual changes. Update the catalog for template changes. Merge to `main` after explicit approval.
