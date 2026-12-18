@@ -1,0 +1,8 @@
+(()=>{'use strict';document.documentElement.classList.add('js');
+const d=document,by=id=>d.getElementById(id),fx=JSON.parse(by('fixture').textContent),panes=[...d.querySelectorAll('.pane')],marks=[...d.querySelectorAll('.moving-ROI')],start=[0,(fx.lowSize[1]-fx.lowSize[0])/2,fx.lowSize[0],fx.lowSize[0]],stop=fx.roiLow.slice(),dur=2700,reduce=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,active=false,progress=1;
+function paint(p){progress=p;const t=p*p*(3-2*p),span=start[2]*Math.pow(stop[2]/start[2],t),cx=start[2]/2+(stop[0]+stop[2]/2-start[2]/2)*t,cy=fx.lowSize[1]/2+(stop[1]+stop[3]/2-fx.lowSize[1]/2)*t,box=[cx-span/2,cy-span/2,span,span];panes.forEach(s=>s.setAttribute('viewBox',p===1?stop.join(' '):p===0?start.join(' '):box.join(' ')));marks.forEach(e=>e.style.opacity=String(Math.max(0,Math.min(1,(.65-p)/.15))));by('frame').dataset.progress=p.toFixed(3)}
+function end(){if(frame)cancelAnimationFrame(frame);active=false;frame=0;paint(1);by('replayText').textContent='확대 과정 보기';by('live').textContent=`확대 결과: 같은 영역에서 작은 영상은 가로 ${fx.roiLow[2]}칸, 큰 영상은 가로 ${fx.roiHigh[2]}칸입니다.`}
+function play(){if(active){end();return}if(reduce.matches){end();return}active=true;paint(0);by('replayText').textContent='결과 바로 보기';by('live').textContent='같은 위치를 향해 두 화면을 확대합니다.';const begin=performance.now();function tick(ts){const p=Math.min(1,Math.max(0,(ts-begin-200)/dur));paint(p);if(p<1)frame=requestAnimationFrame(tick);else end()}frame=requestAnimationFrame(tick)}
+by('replay').addEventListener('click',play);reduce.addEventListener?.('change',()=>{if(reduce.matches&&active)end()});
+paint(1);
+})();

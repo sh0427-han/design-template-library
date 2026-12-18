@@ -53,3 +53,5 @@ python scripts/verify_starters.py
 ```
 
 기준 미리보기를 다시 만들 때는 검사 명령에 `--update-previews`를 붙입니다.
+
+새 강의와 보고서 오른쪽 아래에 [기본 작성자](../author.json)를 표시합니다. 값을 바꾼 뒤 저장소 루트에서 `python scripts/build_lecture_scene.py`를 실행하세요. 기존 자료의 출처와 작성자를 이 값으로 대체하지 않습니다.

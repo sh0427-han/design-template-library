@@ -152,3 +152,5 @@
 ## Vision AI 시각화 재사용 예제
 
 [합성곱 창 이동, 판정 기준별 평가, PatchCore 특징 공간](examples/vision-visualizations/README.md)은 기존 패턴을 실제 계산에 적용한 편집 가능한 예제입니다. [브라우저에서 조작하기](examples/vision-visualizations/index.html)
+
+[같은 장면·한 변수: Resize](examples/lecture-scene/README.md) · [강의 장면 제작법](docs/LECTURE_SCENE_RECIPE.md)

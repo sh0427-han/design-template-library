@@ -9,6 +9,8 @@
 
 저장소 링크를 참고로 받은 AI나 작업자는 위 가이드에서 시작하고, 가이드가 지정한 디자인 규격과 선택한 HTML/CSS를 읽은 뒤 작업합니다. 제작의 완료 여부는 새 자료에서 실행한 검증으로 확인합니다. [보고·강의용 시작 예제](templates/starters/README.md) · [패턴 카탈로그](TEMPLATE_CATALOG.md)
 
+[같은 장면으로 설명하는 해상도: 공부 노트·슬라이드와 작성자 기본값](examples/lecture-scene/README.md)
+
 <!-- authoring-entry:end -->
 
 <!-- documentation-role:start -->

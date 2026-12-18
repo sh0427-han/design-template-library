@@ -49,6 +49,8 @@ python scripts/verify_starters.py --deck templates/starters/my-lecture --report 
 
 대표 캡처를 직접 검토하고, 해당하는 수식·표·그래프·조작의 결과와 키보드 탐색은 별도로 확인합니다. 완료 보고에는 수정된 HTML 진입점, 검증 JSON, 대표 캡처와 확인하지 못한 항목을 남깁니다. [검토 및 보고 기준](REFERENCE_REVIEW_GUIDE.md)
 
+**사진·수치·애니메이션을 같은 흐름으로 설명할 때:** [강의 장면 제작법](LECTURE_SCENE_RECIPE.md)을 적용합니다. 새 강의·보고서에는 [기본 작성자](../templates/author.json)를 오른쪽 아래에 표시합니다. 기본값을 바꾸는 법과 정지·모션 검증은 [Resize 예제](../examples/lecture-scene/README.md)를 참고합니다.
+
 <!-- lecture-authoring:end -->
 
 이 문서는 PC에서 보는 HTML Scroll/Slide 자료의 **작업 순서와 참고 자료의 역할**을 정합니다. 토큰은 [디자인 시스템](../DESIGN_SYSTEM.md), 도식 제작은 [Figure 표준](FIGURE_PRODUCTION_STANDARD.md), 실제 데이터·수식은 [페이지 상세 명세](REFERENCE_PAGE_SPECS.md)가 기준입니다.

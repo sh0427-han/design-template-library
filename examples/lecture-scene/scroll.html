@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확대와 해상도 · 같은 사진, 같은 자리</title>
+<link rel="stylesheet" href="scene.css"></head><body class="study">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<image id="r-source" width="160" height="90" preserveAspectRatio="none" href="assets/overview.webp"/>
+<image id="r-low" width="160" height="90" preserveAspectRatio="none" href="assets/low.png" style="image-rendering:pixelated"/>
+<image id="r-high" width="160" height="90" preserveAspectRatio="none" href="assets/high.png" style="image-rendering:pixelated"/>
+</defs></svg>
+<main>
+<header class="topbar"><p>Vision AI　/　해상도 실험</p>
+<nav class="host-nav" aria-label="보기 방식"><a href="scroll.html" aria-current="page">공부 노트</a><a href="slides.html" >강의 슬라이드</a></nav></header>
+<article id="frame" aria-labelledby="title"><header><p class="kicker">입력 이미지　/　해상도</p><h1 id="title">사진을 키우면 <span>더 잘 보일까?</span></h1>
+<p class="lead study-copy">사과 꼭지와 잎의 경계를 보세요. 두 사진을 같은 크기로 확대해도 보이는 윤곽은 다릅니다.</p></header>
+<div class="board">
+<section class="source" aria-labelledby="source-name"><div class="intro"><p class="eyeline">기준 장면</p><h2 id="source-name">사과의 같은 자리</h2></div><div class="art"><svg role="img" viewBox="0 0 160 90" aria-label="사과 사진에서 꼭지와 잎 일부를 감싼 정사각형이 확대 영역입니다."><use href="#r-source"/><rect class="crop-rect dark" x="80" y="8" width="24" height="24"/><rect class="crop-rect" x="80" y="8" width="24" height="24"/></svg></div><p class="note">표시한 곳은 같습니다. <b>같은 원본을 줄인 두 영상의 해상도</b>만 다릅니다.</p></section>
+<div class="pair"><section class="side low"><header><p class="eyeline">낮은 해상도</p><h2><output>160 × 90</output> 영상</h2></header><div class="art"><svg class="pane" role="img" viewBox="80 8 24 24" aria-label="낮은 해상도 영상의 사과 꼭지 같은 부분 확대, 가로 24 픽셀"><use href="#r-low"/><g class="moving-ROI" style="opacity:0"><rect class="ROI back" x="80" y="8" width="24" height="24"/><rect class="ROI" x="80" y="8" width="24" height="24"/></g></svg></div><div class="metric"><strong>24</strong><span>픽셀 폭</span><em>같은 영역</em></div></section><section class="side high"><header><p class="eyeline">높은 해상도</p><h2><output>640 × 360</output> 영상</h2></header><div class="art"><svg class="pane" role="img" viewBox="80 8 24 24" aria-label="높은 해상도 영상의 사과 꼭지 같은 부분 확대, 가로 96 픽셀"><use href="#r-high"/><g class="moving-ROI" style="opacity:0"><rect class="ROI back" x="80" y="8" width="24" height="24"/><rect class="ROI" x="80" y="8" width="24" height="24"/></g></svg></div><div class="metric"><strong>96</strong><span>픽셀 폭</span><em>같은 영역</em></div></section></div></div>
+<div class="slot"><div><strong>같은 크기라도, 가진 정보는 다릅니다.</strong><p>화면 확대는 픽셀을 크게 보여줄 뿐, 줄일 때 사라진 디테일을 되살리지는 못해요.</p></div><button type="button" class="replay js-only" id="replay"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6v5h5M5 10a8 8 0 1 1 1 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span id="replayText">확대 과정 보기</span></button></div>
+<noscript><p class="nomotion">위 두 정지 그림은 같은 영역을 같은 표시 크기로 확대한 결과입니다.</p></noscript><span id="live" role="status" aria-live="polite"></span></article>
+<details><summary>어떻게 만들었나요?　계산 · 원본</summary><p><b>비교:</b> 실사형 생성 사과 이미지(800 × 600)에서 800 × 450 영역을 한 번 잘랐습니다. 이 원본에서 160 × 90과 640 × 360 이미지를 각각 별도로 만들었습니다(Pillow Lanczos). 아래 수치는 실제 센서 실험값이 아닙니다.</p><p><b>좌표:</b> 작은 영상에서 (80, 8)부터 24 × 24칸, 큰 영상에서 (320, 32)부터 96 × 96칸입니다. 큰 영상은 가로·세로 모두 4배라 같은 영역에 들어 있는 칸 수는 16배입니다. 두 결과는 최근접 방식으로 같은 크기에 표시합니다.</p><p><b>원본:</b> Vision AI 공부 사이트 <code>ch01/apple-real.webp</code> (실사형 생성 이미지). 교육용 합성 예시이며 실물의 촬영·검출 성능을 측정한 자료가 아닙니다. 글꼴: Pretendard, Copyright © 2021 Kil Hyung-jin, SIL OFL 1.1. <a href="../../templates/html/assets/fonts/pretendard/LICENSE">글꼴 라이선스</a>.</p></details>
+<footer class="author-credit"><span data-template-author>메모리 설비/부품기술팀 한상훈(sh0427.han)</span></footer>
+</main>
+<script type="application/json" id="fixture">{"sourceName": "apple-real.webp", "sourceSHA256": "bb967dc8247a1bb46709aeb003b0ca9da6bec32b89055877a7a20d7d9a216f00", "sourceCrop": [0, 40, 800, 490], "lowSize": [160, 90], "highSize": [640, 360], "roiLow": [80, 8, 24, 24], "roiHigh": [320, 32, 96, 96]}</script>
+<script src="scene.js"></script></body></html>

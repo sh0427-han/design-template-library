@@ -66,3 +66,5 @@
 - 미병합 후보: [PR #24](https://github.com/sh0427-han/design-template-library/pull/24)의 범용 Interactive 보완. 이번 단계에 도입하지 않았습니다. [커버리지](REUSE_COVERAGE.md)의 입증 범위와 상태도 그대로 보존합니다.
 
 규칙을 수정할 때는 위 정본을 먼저 수정하고 요약/체크리스트의 대응을 점검합니다. 역사적 실행 JSON이나 승인 해시를 최신 문서에 맞춰 덮어쓰지 않습니다. 이번 역할 안내의 무손실 확인 방법은 [감사 기록](DOCUMENTATION_AUDIT.md)에 있습니다.
+
+사진·수치·움직임을 하나의 장면으로 구성할 때: [강의 장면 제작법과 푸터 규칙](LECTURE_SCENE_RECIPE.md) · [공부/발표 모드 구현 예제](../examples/lecture-scene/README.md).
