@@ -1,0 +1,24 @@
+{
+  "sourceName": "apple-real.webp",
+  "sourceSHA256": "bb967dc8247a1bb46709aeb003b0ca9da6bec32b89055877a7a20d7d9a216f00",
+  "sourceCrop": [
+    0,
+    40,
+    800,
+    490
+  ],
+  "lowSize": [
+    160,
+    90
+  ],
+  "highSize": [
+    640,
+    360
+  ],
+  "roiLow": [
+    80,
+    8,
+    24,
+    24
+  ]
+}
