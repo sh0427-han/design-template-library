@@ -8,3 +8,5 @@
 - **수정 위치:** 데이터·좌표는 [fixture.json](fixture.json), 두 화면의 글과 마크업은 [scene.html.in](scene.html.in), 스타일과 움직임은 [scene.css](scene.css)와 [scene.js](scene.js). HTML 출력물을 따로 고치지 않습니다.
 - **만들기:** 저장소 루트에서 `python scripts/build_lecture_scene.py` (Python 3, Pillow). `--check`로 산출물과 수치를 대조합니다. 로컬 글꼴을 포함한 저장소 루트에서 `python -m http.server 8000`으로 열거나 생성된 HTML을 직접 엽니다.
 - **작성자 변경:** [작성자 기본 설정](../../templates/author.json)의 `author` 하나를 수정하고 다시 생성합니다. 강의·공부 모드와 명시적으로 기본값을 사용하는 강의/보고용 스타터에 반영됩니다. 새 자료로 복사할 때 프로젝트 작성자로 변경할 수 있습니다. 원본 이미지·외부 저작물 표시는 별도로 유지합니다.
+
+템플릿을 새 폴더에 복사한 뒤에는 각 푸터의 작성자를 직접 교체해도 됩니다. 저장소 생성기는 기본 강의·보고 스타터 6장만 갱신하며 복사본의 개인 서명은 수정하지 않습니다.

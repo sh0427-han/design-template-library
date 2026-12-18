@@ -66,10 +66,23 @@ def build(check=False):
                     SLIDEFOOT='' if study else credit)
         out = re.sub(r'@([A-Z]+)@', lambda m: str(tags[m[1]]), html_in)
         updated(EX/(f+'.html'), out.encode(), check)
-    for path in sorted((ROOT/'templates/starters').glob('*/*.html')):
-        before = path.read_text()
-        after = re.sub(r'(<span data-template-author>)[^<]*(</span>)', lambda m: m[1]+author+m[2], before)
-        updated(path, after.encode(), check)
+    sync_repository_starters(ROOT/'templates/starters', author, check)
+
+
+def sync_repository_starters(starters, escaped_author, check=False):
+    """Only sync the six library-owned examples, never renamed/copy-created decks."""
+    enrolled = {
+        'lecture': ('concept', 'worked-example', 'practice'),
+        'report': ('summary', 'evidence', 'actions'),
+    }
+    for deck, pages in enrolled.items():
+        for name in pages:
+            path = starters / deck / (name + '.html')
+            before = path.read_text()
+            after, count = re.subn(r'(<span data-template-author>)[^<]*(</span>)',
+                                   lambda m: m[1]+escaped_author+m[2], before)
+            assert count == 1, f'exactly one default credit required: {path}'
+            updated(path, after.encode(), check)
 
 
 if __name__ == '__main__':

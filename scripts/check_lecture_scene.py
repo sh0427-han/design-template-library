@@ -4,6 +4,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 import threading
+import tempfile
+import shutil
+from build_lecture_scene import sync_repository_starters
 from pathlib import Path
 from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
@@ -46,6 +49,23 @@ def inspect(page, host, width, height, author):
 
 def main():
     author = json.loads((ROOT/'templates/author.json').read_text())['author']
+    # Following the documented copy flow must never overwrite another author's signature.
+    with tempfile.TemporaryDirectory() as tmp:
+        host = Path(tmp)/'starters'
+        for deck in ('lecture', 'report'):
+            dest = host/deck
+            dest.mkdir(parents=True)
+            for src in (ROOT/'templates/starters'/deck).glob('*.html'):
+                shutil.copy(src, dest/src.name)
+        custom = host/'my-new-deck'
+        custom.mkdir()
+        target = custom/'concept.html'
+        original = (host/'lecture/concept.html').read_text().replace(author, '별도 작성자')
+        target.write_text(original)
+        sync_repository_starters(host, '테스트 서명')
+        assert target.read_text() == original
+        assert '테스트 서명' in (host/'lecture/concept.html').read_text()
+        sync_repository_starters(host, '테스트 서명', True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet,directory=ROOT))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     root = f'http://127.0.0.1:{server.server_port}/examples/lecture-scene/'
